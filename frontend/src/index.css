@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: 36 60% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 7 70% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 51 91% 52%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 199 94% 60%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 348 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 7 70% 57%;
+    --radius: 1rem;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html, body {
+    margin: 0;
+    font-family: 'Manrope', system-ui, sans-serif;
+    background-color: #FDFBF7;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-heading {
+    font-family: 'Cabinet Grotesk', 'Manrope', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Neo-brutalist primary button */
+.nb-btn {
+    border: 2px solid #0F172A;
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 0 #0F172A;
+    transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+    font-weight: 800;
+    text-transform: none;
+    cursor: pointer;
+    user-select: none;
+}
+.nb-btn:hover { filter: brightness(1.04); }
+.nb-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 #0F172A;
+}
+.nb-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nb-card {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 0 0 #0F172A;
+}
+
+.nb-tile {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 0 #CBD5E1;
+    transition: transform 80ms ease, box-shadow 80ms ease, border-color 120ms ease;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+.nb-tile:hover { border-color: #0F172A; }
+.nb-tile.selected {
+    border-color: #0F172A;
+    background-color: #FFEFC2;
+    box-shadow: 0 4px 0 0 #0F172A;
+    transform: translateY(-1px);
+}
+.nb-tile.disabled-tile {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.nb-input {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 1rem;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: box-shadow 120ms ease;
+    width: 100%;
+}
+.nb-input:focus {
+    box-shadow: 0 0 0 4px rgba(221, 87, 70, 0.2);
+}
+
+@keyframes pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 360ms cubic-bezier(0.2, 0.8, 0.2, 1.05); }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+.animate-shake { animation: shake 240ms ease; }
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 280ms ease; }
+
+/* Skill tree node */
+.skill-node {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 4px solid #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    box-shadow: 0 6px 0 0 #0F172A;
+    transition: transform 100ms ease;
+    cursor: pointer;
+}
+.skill-node:active { transform: translateY(4px); box-shadow: 0 2px 0 0 #0F172A; }
+.skill-node.locked {
+    background: #E2E8F0;
+    color: #94A3B8;
+    cursor: not-allowed;
+    box-shadow: 0 4px 0 0 #94A3B8;
+    border-color: #94A3B8;
+}
+.skill-node.completed { background: #10B981; color: white; }
+.skill-node.current { background: #DD5746; color: white; }
+.skill-node.next { background: #FFFFFF; color: #DD5746; }
+
+/* Hide Emergent preview watermark */
+#made-with-emergent,
+[id*="made-with-emergent"],
+a[href*="emergent.sh"][target="_blank"],
+div[class*="madeWithEmergent" i],
+div[class*="emergent-badge" i] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

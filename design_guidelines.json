@@ -1,0 +1,116 @@
+{
+  "project_name": "Klar - German Learning for Turkish Speakers",
+  "theme": "light",
+  "archetype": "1_and_6_Hybrid (Organic & Earthy + Vibrant Play)",
+  "emotional_tone": "Warm, encouraging, structured, playful but precise. Avoid generic owl/green aesthetic.",
+  "colors": {
+    "background": {
+      "base": "#FDFBF7",
+      "card": "#FFFFFF",
+      "overlay": "rgba(15, 23, 42, 0.4)"
+    },
+    "primary": {
+      "DEFAULT": "#DD5746",
+      "hover": "#C84B31",
+      "active": "#B13D26",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "DEFAULT": "#F4CE14",
+      "hover": "#E48F45",
+      "foreground": "#0F172A"
+    },
+    "accent": {
+      "blue": "#3ABEF9",
+      "slate": "#0F172A"
+    },
+    "state": {
+      "success": "#10B981",
+      "error": "#F43F5E",
+      "warning": "#FBBF24"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "disabled": "#94A3B8",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "DEFAULT": "#0F172A",
+      "light": "#E2E8F0"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cabinet Grotesk', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-black tracking-tighter",
+      "h2": "text-2xl md:text-3xl font-extrabold tracking-tight",
+      "h3": "text-xl md:text-2xl font-bold tracking-tight",
+      "body": "text-base font-medium leading-relaxed",
+      "small": "text-sm font-medium",
+      "label": "text-xs font-bold tracking-widest uppercase"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "w-full max-w-md mx-auto min-h-screen bg-background relative overflow-x-hidden",
+    "desktop_adaptation": "On desktop, keep the main view max-w-md centered, with optional sidebars (Leaderboard right, Navigation left) similar to major learning apps.",
+    "padding": {
+      "screen": "p-4 md:p-6",
+      "card": "p-6",
+      "button": "px-6 py-3"
+    },
+    "radius": {
+      "button": "rounded-2xl",
+      "card": "rounded-3xl",
+      "pill": "rounded-full"
+    }
+  },
+  "surface_strategies": {
+    "cards": "Solid white background, 2px solid slate-900 border, shadow-[0_4px_0_0_#0F172A]. Playful neo-brutalist aesthetic.",
+    "buttons_primary": "bg-primary text-white border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] active:translate-y-1 active:shadow-none transition-all",
+    "buttons_secondary": "bg-secondary text-slate-900 border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] active:translate-y-1 active:shadow-none transition-all",
+    "word_tiles": "bg-white border-2 border-slate-300 shadow-[0_4px_0_0_#CBD5E1] active:translate-y-1 active:shadow-none active:border-slate-900 active:shadow-[0_0_0_0_#0F172A] cursor-pointer font-bold text-slate-700",
+    "inputs": "bg-white border-2 border-slate-900 rounded-2xl p-4 focus:ring-4 focus:ring-primary/20 outline-none transition-all"
+  },
+  "motion_and_interaction": {
+    "hover": "Subtle brightness increase. Do not scale buttons up, rely on the 3D depress effect for clicks.",
+    "click": "translate-y-1 and remove shadow to simulate mechanical button press.",
+    "page_transition": "Slide in from right for new lessons, fade for navigation.",
+    "success_animation": "Bounce effect on the continue button and a celebratory overlay. Use Lucide icons with scaling."
+  },
+  "components": {
+    "header": "Sticky top, bg-background/90 backdrop-blur-md, z-50. Shows current Streak (flame icon), Hearts (heart icon), and XP.",
+    "bottom_nav": "Fixed bottom, border-t-2 border-slate-900 bg-white. Contains: Home (Path), Leaderboard, AI Tutor, Profile.",
+    "skill_tree_node": "Circular button, 72x72px, border-4 border-slate-900, shadow-[0_6px_0_0_#0F172A]. Active nodes are primary color, locked nodes are slate-200. Connected by SVG paths.",
+    "lesson_progress_bar": "H-4 bg-slate-200 rounded-full overflow-hidden border-2 border-slate-900. Fill is bg-success.",
+    "ai_chat_bubble_user": "bg-primary text-white rounded-3xl rounded-br-sm p-4 border-2 border-slate-900",
+    "ai_chat_bubble_tutor": "bg-white text-slate-900 rounded-3xl rounded-bl-sm p-4 border-2 border-slate-900"
+  },
+  "assets": {
+    "icons_library": "lucide-react",
+    "illustrations": {
+      "onboarding_hero": "https://images.unsplash.com/photo-1697033300784-6c9d143a30e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bCUyMGZsYXQlMjBhYnN0cmFjdCUyMGdyYXBoaWN8ZW58MHx8fHwxNzc3Mzk2MjU5fDA&ixlib=rb-4.1.0&q=85",
+      "architecture_context": "https://images.pexels.com/photos/19429329/pexels-photo-19429329.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "accessibility": {
+    "contrast": "All text-to-background ratios exceed WCAG AA. Neo-brutalist borders ensure interactive elements are unmistakably distinct.",
+    "focus": "focus-visible:ring-4 focus-visible:ring-secondary focus-visible:outline-none"
+  },
+  "testing": {
+    "attributes": "All interactive elements MUST include a data-testid attribute in kebab-case (e.g., data-testid='lesson-start-button', data-testid='word-tile-house')."
+  },
+  "instructions_to_main_agent": [
+    "Build a mobile-first layout centered on the screen (max-w-md). Desktop users see the mobile layout centered, with empty side space or navigation sidebars.",
+    "Implement the UI text entirely in Turkish (e.g., 'Başla' for Start, 'Profil' for Profile, 'Liderlik Tablosu' for Leaderboard).",
+    "For the Skill Tree (Course Path), use absolute positioning or Flex with margin-left/right offsets to create a winding vertical path.",
+    "For the Lesson Player, implement drag-and-drop or tap-to-select word tiles. Ensure the 3D button press effect is prominent.",
+    "Do NOT use standard Shadcn card/button styling. You MUST override them with the neo-brutalist 2px borders and solid shadow specified in surface_strategies.",
+    "Implement JWT auth state and mock the lesson progression system (XP, Hearts, Streak).",
+    "Create the AI Tutor view as a chat interface. Mock the Claude 4.5 response stream."
+  ]
+}
